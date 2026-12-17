@@ -2,6 +2,11 @@
 
 Desktop widgets for Windows with a macOS Tahoe "Liquid Glass" aesthetic, built with Electron. Shows live system information behind a frosted-glass overlay.
 
+
+## Screenshots
+
+![Liquid Glass Widgets - widget grid on desktop](docs/screenshots/widgets.png)
+
 ## Features
 
 - Translucent, glass-styled widget panels that float above the desktop

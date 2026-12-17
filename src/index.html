@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://wttr.in">
+<title>Desktop Widgets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="particles-canvas"></canvas>
+  <div class="cursor-lighting" id="cursorLighting"></div>
+
+  <!-- ================================ -->
+  <!-- DIGITAL CLOCK — Center Top       -->
+  <!-- ================================ -->
+  <div class="widget glass-card widget-clock" id="clockWidget">
+    <div class="clock-main">
+      <span class="clock-time" id="clockTime">00:00</span>
+      <span class="clock-seconds" id="clockSeconds">00</span>
+    </div>
+    <div class="clock-date" id="clockDate">Loading...</div>
+    <div class="clock-greeting" id="clockGreeting"></div>
+  </div>
+
+  <!-- ================================ -->
+  <!-- SYSTEM STATS — Center-Left       -->
+  <!-- ================================ -->
+  <div class="widget glass-card widget-stats" id="statsWidget">
+    <div class="w-title">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 5H13" stroke="currentColor" stroke-width="1.2"/></svg>
+      System
+      <button class="w-refresh" id="statsRefresh" title="Refresh">&#x21bb;</button>
+    </div>
+    <div class="stat-row"><span class="stat-label">CPU</span><div class="stat-bar"><div class="stat-fill" id="cpuFill"></div></div><span class="stat-val" id="cpuVal">--%</span></div>
+    <div class="stat-row"><span class="stat-label">RAM</span><div class="stat-bar"><div class="stat-fill" id="ramFill"></div></div><span class="stat-val" id="ramVal">--%</span></div>
+    <div class="stat-row"><span class="stat-label">Disk</span><div class="stat-bar"><div class="stat-fill" id="diskFill"></div></div><span class="stat-val" id="diskVal">--%</span></div>
+    <div class="stat-row"><span class="stat-label">GPU</span><div class="stat-bar gpu"><div class="stat-fill" id="gpuFill"></div></div><span class="stat-val" id="gpuVal">--&#176;C</span></div>
+    <div class="stat-row uptime"><span class="stat-label">Up</span><span class="stat-val" id="uptimeVal">--h</span></div>
+  </div>
+
+  <!-- ================================ -->
+  <!-- WEATHER — Center-Right           -->
+  <!-- ================================ -->
+  <div class="widget glass-card widget-weather" id="weatherWidget">
+    <div class="w-title">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M7 1V3M7 11V13M1 7H3M11 7H13M3.5 3.5L5 5M9 9L10.5 10.5M10.5 3.5L9 5M5 9L3.5 10.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+      Weather
+      <button class="w-refresh" id="weatherRefresh" title="Refresh">&#x21bb;</button>
+    </div>
+    <div class="weather-location" id="weatherLocation">Ludhiana, Punjab</div>
+    <div class="weather-main">
+      <span class="weather-icon" id="weatherIcon">&#x2600;&#xFE0F;</span>
+      <span class="weather-temp" id="weatherTemp">--&#176;</span>
+    </div>
+    <div class="weather-sub" id="weatherDesc">Loading...</div>
+    <div class="weather-details">
+      <span class="wd-item">Humidity: <strong id="weatherHumidity">--%</strong></span>
+      <span class="wd-item">Wind: <strong id="weatherWind">--</strong></span>
+      <span class="wd-item">Feels: <strong id="weatherFeels">--&#176;</strong></span>
+    </div>
+  </div>
+
+  <!-- ================================ -->
+  <!-- CONNECTED DEVICES — Bottom-Left  -->
+  <!-- ================================ -->
+  <div class="widget glass-card widget-devices" id="devicesWidget">
+    <div class="w-title">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="3" y="6" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 6V4.5C5 3.5 5.5 3 7 3C8.5 3 9 3.5 9 4.5V6" stroke="currentColor" stroke-width="1.2"/><circle cx="7" cy="9.5" r="0.8" fill="currentColor"/></svg>
+      Devices
+      <button class="w-refresh" id="devicesRefresh" title="Scan">&#x21bb;</button>
+    </div>
+    <div class="device-list" id="deviceList">
+      <div class="device-item"><span class="dev-name">Scanning...</span></div>
+    </div>
+  </div>
+
+  <!-- ================================ -->
+  <!-- QUOTE — Bottom-Right             -->
+  <!-- ================================ -->
+  <div class="widget glass-card widget-quote" id="quoteWidget">
+    <div class="w-title">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 5C4 5 3 6 3 7.5C3 9 3.5 9.5 4 9.5C5 9.5 5.5 8.5 5.5 7.5C5.5 6.5 5 6 5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M9 5C9 5 8 6 8 7.5C8 9 8.5 9.5 9 9.5C10 9.5 10.5 8.5 10.5 7.5C10.5 6.5 10 6 10 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Quote
+      <button class="w-refresh" id="newQuoteBtn" title="New Quote">&#x21bb;</button>
+    </div>
+    <div class="quote-body">
+      <div class="quote-text" id="quoteText">Click for a quote</div>
+      <div class="quote-author" id="quoteAuthor"></div>
+    </div>
+  </div>
+
+</div>
+<script src="js/effects.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

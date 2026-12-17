@@ -1,0 +1,14 @@
+{
+  "name": "liquid-glass-widgets",
+  "version": "1.0.0",
+  "description": "macOS Tahoe Liquid Glass Desktop Widgets",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "dependencies": {
+    "electron": "^33.0.0",
+    "systeminformation": "^5.23.0"
+  }
+}
